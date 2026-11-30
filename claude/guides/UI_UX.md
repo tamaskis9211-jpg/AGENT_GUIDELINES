@@ -133,7 +133,6 @@ How to use it:
   something.
 - **Motion:**
   - purposeful: it shows where things come from and go, and gives feedback;
-  - 150–300 ms, with easing;
   - respects Reduce Motion;
   - never blocks input;
   - reviewed with `~/.claude/skills/review-animations/` (its `SKILL.md` and

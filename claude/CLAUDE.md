@@ -65,6 +65,8 @@ when two rules here conflict.
 - New apps, features and game rules start from a brief that the user
   approves before anything is built (see the next section; how to write
   it: `BRIEFS.md`).
+- Multi-stage games and systems: prove one thin end-to-end slice (start,
+  core loop, progression or reset) before deepening any stage's content.
 - At a project's start (and before any major upgrade), check the current
   stable versions of the main framework and key libraries (measure it,
   e.g. `npm view <pkg> dist-tags` and release dates). Present the options
