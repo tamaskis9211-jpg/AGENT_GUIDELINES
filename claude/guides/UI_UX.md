@@ -133,7 +133,6 @@ How to use it:
   something.
 - **Motion:**
   - purposeful: it shows where things come from and go, and gives feedback;
-  - 150–300 ms, with easing;
   - respects Reduce Motion;
   - never blocks input;
   - reviewed with `~/.claude/skills/review-animations/` (its `SKILL.md` and
@@ -288,6 +287,25 @@ How to use it:
   same play screen as today's): the screen checks the mode. Test it the way
   a link arrives, with the lock on.
 - Server-side rules for paid features: `SECURITY.md` §1 and §11.
+
+## 17. Pictures with things in them — when drawing or generating game art, a scene or a mockup with figures
+
+- Before drawing or generating a picture with things in it (game art, a
+  scene, a mockup with figures), take an inventory. Count each kind of
+  object, and write down where each one stands: on its own (position,
+  size) and relative to the others (on what ground, in front of or behind
+  what, how far from water and the frame's edge). With a reference
+  picture, take its inventory first.
+- Place things by logic, as they would stand in the world:
+  - nothing stands in water unless it floats or wades;
+  - solid things don't stand on each other's footprints;
+  - a figure is never drawn on top of a tent, a wall or a house, nor
+    behind one and visible through it: what is in front hides what is
+    behind, fully;
+  - people and animals stand on open ground, clear of fires.
+- Put those rules in a placement check in the scene code. It stops the
+  render and names the object, and a test proves each rule fires. After
+  rendering, count again on the image.
 
 ---
 
