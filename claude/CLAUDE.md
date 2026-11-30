@@ -17,6 +17,13 @@ when two rules here conflict.
 - When planning a product, adding a third-party asset or dataset, writing
   store or marketing texts, and before a release: read
   `~/.claude/guides/LEGAL.md`.
+- When writing a brief, and before drawing a mockup of a new or changed
+  screen: read `~/.claude/guides/BRIEFS.md`.
+- Before drawing or generating a picture with things in it (game art, a
+  scene, a mockup with figures): read `~/.claude/guides/UI_UX.md` §17.
+- Before writing a script or starting a long job, when a host is blocked or
+  rate-limited, and when building on another session's or repo's work or
+  merging: read `~/.claude/guides/WORKFLOW.md`.
 - Skills in `~/.claude/skills/` come from the guidelines repo (its
   `claude/skills/SOURCES.md`). Never install a skill with `npx skills add` or
   another installer: copy only the files it needs, after reading them, into
@@ -56,7 +63,8 @@ when two rules here conflict.
   tell the user exactly what is left for them to do by hand (e.g. which
   merged branches to delete).
 - New apps, features and game rules start from a brief that the user
-  approves before anything is built (see the next section).
+  approves before anything is built (see the next section; how to write
+  it: `BRIEFS.md`).
 - At a project's start (and before any major upgrade), check the current
   stable versions of the main framework and key libraries (measure it,
   e.g. `npm view <pkg> dist-tags` and release dates). Present the options
@@ -89,33 +97,9 @@ user's decisions, not the agent's.
   from it is a major decision, even for a small marker or icon detail.
 - This applies to fixes and small changes too, not only new features. When
   a fix or request has more than one reasonable result, ask which one.
-- Write the result as a brief file in the repo (the project's template if
-  it has one): goal, what "done" is, behaviour or scoring, edge and abuse
-  cases, a worked example with real values, and each decision marked "user"
-  or "agent default".
-- Anything with a screen: show it before writing app code. Use a mockup
-  image or rendered page of each new or changed screen, with real-looking
-  content and the worst case (`UI_UX.md` §15). Get the user's OK on the
-  look along with the brief.
-- Every brief item that changes a screen is drawn, or the report says it
-  isn't.
-- A restyle across many existing screens (a type or card change everywhere):
-  mock up one representative screen for the decision, then show real
-  renders of every changed screen before anything reaches the main line.
-  Say so in the brief.
-- After every change to a mockup: render it again, look at it, send the new
-  image and say it replaces the old one (users often look at the first one
-  sent).
-- When the user points at something you can't find, describe what is in
-  that spot and ask. Don't redraw on a guess.
 - Use the user's own wording for labels and texts they gave, exactly.
 - A choice the user hasn't confirmed stays "asked" in the brief. It is never
   written as decided in the decisions or open-items file.
-- If the work needs a change to a shared contract or library (an SDK, an
-  API, a message format), the brief names it, so it is agreed before
-  building.
-- Every change of mind updates, in the same commit, the brief's behaviour
-  text, its decisions row (who decided, when) and the mockup.
 - Build only after the user approves the brief (and mockups). A major
   decision that comes up mid-build and is not in the brief: stop and ask.
   Small ones: decide, and add them to the brief's "Decided by the agent".
@@ -177,22 +161,6 @@ user's decisions, not the agent's.
 - Before saying "it works", run the path that fails too: no network, a full
   disk, a missing tool, a crash halfway.
 - Do not claim a screen looks right without seeing it (screenshot or render).
-- Before drawing or generating a picture with things in it (game art, a
-  scene, a mockup with figures), take an inventory. Count each kind of
-  object, and write down where each one stands: on its own (position,
-  size) and relative to the others (on what ground, in front of or behind
-  what, how far from water and the frame's edge). With a reference
-  picture, take its inventory first.
-- Place things by logic, as they would stand in the world:
-  - nothing stands in water unless it floats or wades;
-  - solid things don't stand on each other's footprints;
-  - a figure is never drawn on top of a tent, a wall or a house, nor
-    behind one and visible through it: what is in front hides what is
-    behind, fully;
-  - people and animals stand on open ground, clear of fires.
-- Put those rules in a placement check in the scene code. It stops the
-  render and names the object, and a test proves each rule fires. After
-  rendering, count again on the image.
 - A check tool has blind spots too. When it shows something odd (text that
   didn't grow, a screen that never loads), find out whether the tool or the
   app is at fault before fixing either, and fix the tool when it is.
@@ -211,34 +179,9 @@ user's decisions, not the agent's.
   (`pkill -f`, `pgrep -f … | xargs kill`). Kill by a PID or process group
   you started and saved.
 - Guard destructive paths: `rm -rf "${DIR:?}/sub"`, never a bare variable.
-- Scripted edits match the exact old text and assert it occurs once.
-  Anchor on a whole line (`\n## Unreleased\n`), not on a word that can also
-  appear quoted elsewhere. Never edit by line number after other edits to
-  the same file: the lines have moved.
-- A job that runs for hours keeps a progress file in the repo (what is
-  done, the next command), committed after each step, so a restart resumes
-  instead of starting over.
-- A script that changes shared state for a while (installs packages, edits
-  config) puts it back in `trap` / `finally`, also when it fails, and checks
-  that the restore itself worked.
-- Never edit a file a running process is reading (a shell script mid-run:
-  bash reads as it goes). Wait, or edit a copy and swap it in between runs.
-- Don't run two heavy jobs that share files or the CPU at once (a build and
-  a test run). A timing test that fails under load: re-run it alone, then
-  decide whether it is flaky or real.
-- A repeated manual procedure (a build, a screenshot pass) becomes a script
-  in the repo, with its measured run time in its header.
 - When the permission mode refuses a command (downloading or running an
   outside program, a force-push), don't look for a way around it. Say what
   it was for, and ask the user to switch the mode or run it themselves.
-- Network workarounds (a blocked host, a rate limit): reproduce the exact
-  failing request, try the fix on it, then rerun the whole job. Expect more
-  than one cause (a redirect can lead back to the blocked host), and check
-  whether filling a tool's list (mirrors, repositories) drops its defaults.
-  A mirror only serves what it mirrors: when the failing artifact isn't
-  there, the tool falls through to the next host in the list, so check
-  where that artifact really lives and put that host before the blocked
-  one.
 
 ## Review and delegation
 - After every batch that changes code (not text-only changes), have a
@@ -344,20 +287,6 @@ user's decisions, not the agent's.
   it (`git fetch origin main` and compare) before suggesting a new session.
 - If a new session must start before the merge, tell the user to have it
   work from this session's branch, by name.
-- When more than one session works on a project: take numbers that must be
-  unique (build numbers, versions) from one file on the main line, and push
-  them there.
-- Before building on another session's work, find which branch it was
-  pushed to. Bring in only what you need, and say what you left out.
-- A commit that one repo records from another (an import, a vendored copy)
-  must be on the source repo's main line. Check it (`git merge-base
-  --is-ancestor`) before importing, or the next import from the main line
-  silently drops it.
-- A branch whose pull request is merged is finished: for new work, start it
-  again from the main line.
-- Know what a merge deploys. A merge that deploys (a server built from the
-  main line) is a release: its pull request says so, and the docs' status
-  lines change in it.
 - Merging into the main line needs the user's word; "open and merge" covers
   both. Several open pull requests that each add a changelog line conflict:
   merge them one at a time, merging the main line into the next one first

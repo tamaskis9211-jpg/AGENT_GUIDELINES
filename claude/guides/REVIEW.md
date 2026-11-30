@@ -89,6 +89,6 @@ Two examples of the expected form:
 - A verification pass at the end re-runs the most severe findings, and a
   second reviewer on a different model tries to disprove them.
 - A progress file with the next step lets the review resume after a
-  restart (`CLAUDE.md`, "Commands and scripts").
+  restart (`WORKFLOW.md` §1).
 - Afterwards, every finding is filed in the open-items file by its ID, and
   each fix's commit and pull request name the ID it closes.

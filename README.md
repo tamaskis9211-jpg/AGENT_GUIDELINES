@@ -9,9 +9,11 @@ UI/UX guide.
 | `claude/CLAUDE.md` | How to work: plan first, a visible queue, no scope creep, the least code and surgical changes, measure don't guess, review by a second agent, mistakes become rule fixes, reporting | every session (user-level) |
 | `claude/guides/SECURITY.md` | Security checklist: authorization, accounts, input, secrets, abuse and cost, data, web, infrastructure, errors, dependencies, mobile, privacy, incidents | before security-relevant work |
 | `claude/guides/LAUNCH.md` | Launch checklist: testing, delivery, observability, data, states, web/SEO, email, AI features, legal, docs | when planning a project and before a release |
-| `claude/guides/UI_UX.md` | UI/UX: identity first, principles and laws, layout, interaction, forms, navigation, states, accessibility, content, ethics, a review checklist | before building or changing screens |
+| `claude/guides/UI_UX.md` | UI/UX: identity first, principles and laws, layout, interaction, forms, navigation, states, accessibility, content, ethics, pictures with things in them, a review checklist | before building or changing screens, or drawing a scene |
 | `claude/guides/LEGAL.md` | Licences, other products' names and looks, store texts | when planning a product, adding assets or data, writing store texts, before a release |
 | `claude/guides/REVIEW.md` | Reviews by a subagent: the prompt template with examples, a second reviewer on another model, keeping the reviewer's score, a full review of a whole product | before every review |
+| `claude/guides/BRIEFS.md` | Briefs and mockups: what a brief holds, shared contracts, changes of mind, mockups of every new or changed screen | when writing a brief or drawing a mockup |
+| `claude/guides/WORKFLOW.md` | Scripts and long jobs, network workarounds, building on other sessions' and repos' work | before a script or long job, a blocked host, or merging another session's work |
 | `claude/guides/PROMPTING.md` | How the user can ask the agent well (nine tips); the agent reminds them at set moments | when a request costs an extra round |
 
 ## Install
