@@ -111,9 +111,33 @@ How to use it:
   - contrast of at least 4.5:1 for text, and 3:1 for large text, icons and
     control borders;
   - meaning never by colour alone (add an icon, text or pattern);
-  - designed for both light and dark mode.
+  - designed for both light and dark mode, following the system setting by
+    default (never locked to light);
+  - red against green is unreadable for many colour-blind people: never the
+    only difference between two states.
 - **Design system:** shared tokens and components. No one-off styles; a new
   pattern becomes a component.
+- **Orientation:** decide it with the user, never by default. A phone app
+  locked to portrait is letterboxed when resized, and Android 16 ignores the
+  lock on screens 600 dp and wider (apps targeting API 36): design that
+  layout too.
+- **Edge to edge (Android):** enforced since Android 15.
+  - Backgrounds, app bars and dividers draw under the status and navigation
+    bars; the gesture bar stays transparent (no background or scrim).
+  - Text and controls stay inside the system-bar and display-cutout insets.
+  - No tap or drag target in the system gesture areas (the left and right
+    edges, the bottom): the system takes those gestures first.
+  - Status-bar icons are set light or dark to stay readable on what is
+    behind them.
+- **Large screens:** content, forms and buttons get a maximum width, never
+  stretched full width; a bottom sheet may become a side sheet; one pane on
+  compact widths, up to two on medium.
+- **Images:**
+  - no text baked into pictures (it can't be translated, resized or read by
+    a screen reader);
+  - vector formats first; raster images in every density the platform needs;
+  - say how each picture crops and scales at each size, so its subject is
+    never cut off.
 
 ## 5. Interaction — always, for anything with a screen
 
@@ -131,6 +155,14 @@ How to use it:
     most prominent option.
 - **Gestures:** always have a visible alternative; never the only way to do
   something.
+- **Back (Android):** system back retraces the user's steps and may leave the
+  app; the ← "up" arrow in the top bar moves one level up in the app's own
+  hierarchy. Never confuse the two.
+  - Support predictive back (the system previews where back leads): don't
+    swallow the back gesture, and add no custom gestures at the screen edges.
+- **Full screen (immersive mode):** only when it helps more than the extra
+  space does (video, reading, a game that must not be left by accident).
+  The system bars are never hidden for good: a swipe or tap brings them back.
 - **Motion:**
   - purposeful: it shows where things come from and go, and gives feedback;
   - respects Reduce Motion;
@@ -143,7 +175,12 @@ How to use it:
 ## 6. Forms and input — when there are inputs
 
 - A visible label for every field (a placeholder is not a label).
-- Password fields have a show/hide button.
+- Password fields have a show/hide button and are masked by default.
+- The field being typed in is never hidden by the on-screen keyboard: the
+  layout moves it up or pins it to the keyboard.
+- Show password (and username) requirements before the user types, not only
+  in the error.
+- Never pre-fill a password in a reset or recovery flow.
 - Ask only for what's needed; mark optional fields, not required ones.
 - The right keyboard type, autofill and autocomplete hints, sensible
   autocapitalisation.
@@ -166,6 +203,8 @@ How to use it:
   signed in or the app is cold-started.
 - Search where content is large; filters show what is active and how to
   clear them.
+- Web pages outside the product open in the system browser (or its custom
+  tab), not in the app's own WebView.
 
 ## 8. States and messages — always, for anything with a screen
 
@@ -197,8 +236,12 @@ How to use it:
   second.
 - **Time limits:** none without a way to extend them, unless the timing is
   the point of the game.
+- **Gestures and grouping:** every gesture-only action also has an
+  accessibility action; related elements are grouped so a screen reader
+  moves through them in sensible blocks.
 - **Testing:** test with the platform screen reader (VoiceOver, TalkBack) on
-  the main flows before a release.
+  the main flows before a release. On Android also run Accessibility Scanner
+  and try the main flow with Switch Access and Voice Access.
 
 ## 10. Content and microcopy — always
 
@@ -210,14 +253,35 @@ How to use it:
   than English); support right-to-left layouts if those languages are
   planned.
 
-## 11. Onboarding and help — when there are new users
+## 11. Onboarding, settings and help — when there are new users or settings
 
 - Let people do the main thing quickly; teach in context at the moment
   it's needed, not with long upfront tours.
 - Tours and tips can be skipped and are never shown again once dismissed;
   help stays reachable later (a rules or help screen).
+- A longer setup can be left and resumed where it stopped; its progress
+  shows as a stepper or progress bar, never as something that could pass for
+  decoration.
 - Ask for permissions (notifications, location, camera) in context, right
   before the feature needs them, and explain why. Work without them.
+- **Settings:**
+  - respect the device's own settings (text size, theme, sound): don't copy
+    or override them, they can be accessibility needs. Add only what the
+    product needs beyond them;
+  - polite defaults: what most people would pick, low battery and data use,
+    interrupting only when it matters;
+  - frequent preferences sit next to the feature they change; Settings
+    holds the rare ones;
+  - more than about 15 settings: group them into subscreens, each titled
+    exactly as the setting that opens it;
+  - labels are short and neutral ("Block…", not "Don't…"), without vague
+    verbs (Set, Change, Manage, Use); supporting text shows the current
+    state;
+  - the menu item is called "Settings" (not "Options" or "Preferences") and
+    stays reachable when signed out.
+- **Help:** "Help" and "Send feedback" live in secondary places (a menu, the
+  end of a drawer, Settings), common questions first; Privacy and Terms sit
+  lower down.
 
 ## 12. Performance as UX — always
 
@@ -231,8 +295,23 @@ How to use it:
 
 - Only for things the user cares about, in the user's language, never
   marketing disguised as information.
+- **Never send:** "come back" nudges with nothing in them ("Haven't seen you
+  in a while!"), requests to rate the app, holiday or birthday greetings,
+  adverts or cross-promotion (Google Play forbids these), anything before the
+  first launch, errors the app recovers from by itself, background syncs.
+- **Asking:** first explain the benefit in the product's own, dismissable UI
+  at the moment it matters; if the user dismisses it, don't show the system
+  permission dialog.
+- **Writing:** title at most 30 characters with the key information, text at
+  most 40 and not repeating the title; never the app name (the header shows
+  it).
 - Tapping one opens the right place.
-- They are easy to turn off, by type.
+- They are easy to turn off, by type (Android: one channel per type, with an
+  honest importance; nothing unimportant made to look urgent).
+- Out-of-date ones are removed; several of the same kind are grouped, and
+  each still makes sense on its own.
+- Lock-screen visibility is set (public, private or secret); see also
+  `SECURITY.md` §11.
 
 ## 14. Trust and ethics — always
 
@@ -307,6 +386,12 @@ How to use it:
   render and names the object, and a test proves each rule fires. After
   rendering, count again on the image.
 
+## 18. Android home-screen features — when building a widget, picture-in-picture or a live update
+
+- Read the Android design guide's page for that feature first
+  (developer.android.com/design/ui/mobile/guides, Home screen and Widgets)
+  and follow it; these rules don't cover them.
+
 ---
 
 ## Review checklist (for the reviewer and before a release)
@@ -333,5 +418,7 @@ Based on Nielsen's 10 heuristics plus the states:
 11. **States:** are loading, empty, error, offline and success all designed?
 12. **Accessibility:** are contrast, labels, large text, targets of 44/48 and
     Reduce Motion all covered?
-13. **Motion:** was every new or changed animation (spec or code) reviewed
+13. **Android:** edge to edge with nothing tappable under the system bars or
+    in the gesture areas, and back and up behaving as §5 says?
+14. **Motion:** was every new or changed animation (spec or code) reviewed
     with `review-animations` (§5), and its findings fixed or answered?
