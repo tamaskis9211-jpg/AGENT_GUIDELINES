@@ -24,7 +24,8 @@ How to use it:
   as tests, not hoped for.
 - **Devices** (apps, responsive sites):
   - a small and a large phone, an old Android version, a tablet if supported;
-  - light and dark mode; the largest text size; landscape if supported.
+  - light and dark mode; the largest text size; landscape if supported
+    (and on a 600 dp+ screen even if not: `UI_UX.md` §4, Orientation).
 - **Slow and broken networks:**
   - throttled (3G), offline, the connection dropping in the middle of an
     action, the server down;
