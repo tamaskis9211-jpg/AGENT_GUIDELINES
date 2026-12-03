@@ -24,7 +24,8 @@ when two rules here conflict.
 - Before deciding on or proposing any AI-generated art or UI: read
   `~/.claude/guides/UI_UX.md` §19, and tell the user the whole workflow,
   how much generation it takes, the finished look, any props placed on
-  the image, the post-processing and the risks, before anything is made.
+  the image, the post-processing, what a later change costs (one part or
+  every image and version) and the risks, before anything is made.
 - Before writing a script or starting a long job, when a host is blocked or
   rate-limited, and when building on another session's or repo's work or
   merging: read `~/.claude/guides/WORKFLOW.md`.

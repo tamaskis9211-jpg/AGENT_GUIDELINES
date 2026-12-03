@@ -417,6 +417,13 @@ How to use it:
     text or artefacts, cropping, aligning versions, masks, colour
     matching, compression, scaling for screens), and which of them are
     by hand.
+  - **Changing it later:** what a change after the art is made costs: a
+    forest moved, a colour changed, a building swapped, a new area or
+    state. Say whether it means redoing the whole image and every version
+    or state made from it, or only that part, and how the part is redone
+    (a local edit or inpaint, a mask, a re-cut), with the number of images
+    and the checks each change needs. Prefer a workflow where a change
+    stays local; content will change as the product grows.
   - **Risks:** what can go wrong and how it is caught (the tool moves
     things between edits, paints text, the style drifts between images,
     the resolution is too low for zoom, licence or likeness questions:
