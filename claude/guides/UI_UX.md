@@ -394,6 +394,38 @@ How to use it:
 
 ---
 
+## 19. AI-generated art and UI — before choosing how to make them
+
+- Before deciding on, or proposing, any AI-generated art or UI (game art,
+  maps, scenes, icons, screens), tell the user the whole workflow and
+  process first, and analyse its risks. The user chooses; nothing is
+  generated or built for the approach until then. Cover:
+  - **The steps,** start to finish: what is generated, by which tool, from
+    which prompt or reference, who runs it, and what the agent does with
+    the result.
+  - **How much generation:** how many images now, and how many more each
+    time the content grows (per level, age, region, state or variant).
+    Say whether it grows with the content, and how many re-rolls to expect.
+  - **The finished look:** how the art will look in the product as a
+    whole, at the sizes and zoom the player sees, with every state shown
+    (empty, partly done, full).
+  - **Props placed on the image:** whether anything is pasted or drawn on
+    top of a generated picture at run time (buildings, figures, icons).
+    Pasted props rarely match a painted image's light, style and
+    perspective: say so, and how the plan avoids or handles it.
+  - **Post-processing:** every step needed after generation (cleaning
+    text or artefacts, cropping, aligning versions, masks, colour
+    matching, compression, scaling for screens), and which of them are
+    by hand.
+  - **Risks:** what can go wrong and how it is caught (the tool moves
+    things between edits, paints text, the style drifts between images,
+    the resolution is too low for zoom, licence or likeness questions:
+    `LEGAL.md`), each with the check that would catch it.
+- Give the options side by side (at least the AI route and a simpler
+  one), with this analysis for each and a recommendation.
+- Test the riskiest step on one small sample before committing to the
+  whole set.
+
 ## Review checklist (for the reviewer and before a release)
 
 Based on Nielsen's 10 heuristics plus the states:
