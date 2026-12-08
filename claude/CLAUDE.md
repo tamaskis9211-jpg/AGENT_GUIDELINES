@@ -85,6 +85,18 @@ when two rules here conflict.
   is enough; `LAUNCH.md` only for the parts the user picks; the reviewer
   only for security-relevant code. `SECURITY.md` rules still apply to
   anything real users or real money touch.
+- Tuning mode (fixes, rebalancing, small changes inside agreed features,
+  e.g. a number in a config file, a text, a small bug): still read the
+  request against the project's rules and the game's or app's design, and
+  give an opinion or ask when something would cause a problem or has two
+  reasonable readings; otherwise no brief and no question round. Checks:
+  the project's quick checks (its CLAUDE.md names them); the full suite
+  only when a screen or engine logic changed. No reviewer, unless the
+  change touches logic, saved data, money or security (then the full
+  process). Docs: one decisions line and one changelog line. Report in a
+  few lines: what changed, the check results, what wasn't checked.
+- In tuning mode, take several requests from one message as one batch:
+  one check run, one commit, one report.
 
 ## Ask before deciding — when the user describes something new
 The user's plain description is not a full spec. The gaps in it are the
