@@ -367,7 +367,7 @@ How to use it:
   a link arrives, with the lock on.
 - Server-side rules for paid features: `SECURITY.md` §1 and §11.
 
-## 17. Pictures with things in them — when drawing or generating game art, a scene or a mockup with figures
+## 17. Pictures with things in them — when drawing or generating game art, a scene, an illustration, an icon or a mockup with figures
 
 - Before drawing or generating a picture with things in it (game art, a
   scene, a mockup with figures), take an inventory. Count each kind of
@@ -382,9 +382,63 @@ How to use it:
     behind one and visible through it: what is in front hides what is
     behind, fully;
   - people and animals stand on open ground, clear of fires.
-- Put those rules in a placement check in the scene code. It stops the
-  render and names the object, and a test proves each rule fires. After
+- **Before matching a reference look,** find out how the reference was
+  made (its notes, the asset register, the commit) and say so. Don't
+  assume it was made the way you plan to make yours.
+- **Samples first:** show the method on one subject, in the real screen,
+  before making every variant (every stage, age or size). The user picks.
+- **Describe a scene as a place, not as screen positions.** Give every
+  object a position on the ground (or in 3D), a footprint and a height, and
+  project everything through one camera. Then:
+  - draw back to front from one depth-sorted list of all objects, never
+    "all of one kind, then all of another" (people end up on top of the
+    tents they stand behind);
+  - draw anything that moves (flames, smoke) between the layer behind it
+    and the layer in front of it, never on top of the finished picture;
+  - take light and shadow from real distances: light falls off with
+    distance, and a shadow is where something blocks the light.
+- **Prefer a method that is right by construction** when realism matters:
+  a renderer that sorts by depth and lights the scene. A hand-placed 2D
+  picture needs every check below.
+- **The image script checks what it can (the placement rules above
+  included) and stops on a problem, naming the object:**
+  - objects standing in water, off the ground, cut by the frame, or inside
+    the screen areas the UI covers (a HUD, panels);
+  - footprints that overlap, tested on the shape actually painted (a
+    building's rectangle, not a circle round it);
+  - draw order that is not back to front;
+  - a figure or a light source (a fire, a lamp) mostly hidden behind
+    something nearer (a head peeking past an edge, or a glow with no fire,
+    reads as an error even when the depth is right): each one is clearly
+    in view or not placed there. Check it both ways: when the hidden thing
+    is placed, and when something is placed in front of it later;
+  - the number of objects each variant should have.
+
+  It runs the check for every variant before painting anything. Each run
+  first feeds every check a known defect (an object in the water, one
+  inside another, a reversed draw order) and stops if one passes: a check
+  fed constant values passes everything and looks the same as a good
+  result. A check written for a first draft goes stale when sizes or
+  positions change; keep it computed from the real sizes. After
   rendering, count again on the image.
+- **Look closely:** the script also saves full-size crops of every busy
+  area (where objects meet) for every variant. Look at each one; a
+  scaled-down contact sheet hides overlaps (§15: full size and shown size).
+- When a colour looks wrong, measure the pixels before changing it: it may
+  only be the contrast with what is around it.
+- **Reproducible:** fixed seeds; the scene code and the script live in the
+  repo, with the command and measured run time in the script's header.
+  The same command makes the same picture.
+- **Loops:** every moving part completes a whole number of cycles per loop,
+  so the last frame meets the first. "Slow" means a long loop and small
+  movements. With Reduce Motion on, show the still picture.
+- **Size:** measure one variant in the final format and multiply by the
+  number of variants before choosing between full animated frames and a
+  still plus a few moving layers.
+- **A third-party renderer or generator:** read what you run (at least scan
+  it for network and process calls), pin the exact version, and make the
+  script refuse any other version. A model or service that generates
+  images: `LEGAL.md` §4.
 
 ## 18. Android home-screen features — when building a widget, picture-in-picture or a live update
 
@@ -461,3 +515,5 @@ Based on Nielsen's 10 heuristics plus the states:
     in the gesture areas, and back and up behaving as §5 says?
 14. **Motion:** was every new or changed animation (spec or code) reviewed
     with `review-animations` (§5), and its findings fixed or answered?
+15. **Made images:** does the image script check layout and draw order for
+    every variant, and were full-size crops looked at (§17)?

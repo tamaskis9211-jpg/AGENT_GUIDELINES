@@ -20,7 +20,8 @@ when two rules here conflict.
 - When writing a brief, and before drawing a mockup of a new or changed
   screen: read `~/.claude/guides/BRIEFS.md`.
 - Before drawing or generating a picture with things in it (game art, a
-  scene, a mockup with figures): read `~/.claude/guides/UI_UX.md` §17.
+  scene, an illustration, an icon, a mockup with figures): read
+  `~/.claude/guides/UI_UX.md` §17.
 - Before deciding on or proposing any AI-generated art or UI: read
   `~/.claude/guides/UI_UX.md` §19, and tell the user the whole workflow,
   how much generation it takes, the finished look, any props placed on
