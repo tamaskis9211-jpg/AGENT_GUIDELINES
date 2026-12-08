@@ -53,6 +53,12 @@ How to use it:
   secret store; pin the algorithm (reject `none`, block algorithm confusion);
   short expiry; a way to rotate keys.
 - **MFA** for admin accounts at least.
+- **Passkeys (Android):** offer them as the default sign-up and sign-in,
+  through Credential Manager (one list for passkeys, passwords and federated
+  sign-in, not a button per method), with another way always available.
+  Use the platform's words: "Create a passkey", "Sign in" (not "Log in"),
+  "delete". Settings list each passkey with its password manager and dates,
+  and can delete it.
 
 ## 3. Input and output — always
 
