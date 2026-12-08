@@ -97,6 +97,11 @@ when two rules here conflict.
   few lines: what changed, the check results, what wasn't checked.
 - In tuning mode, take several requests from one message as one batch:
   one check run, one commit, one report.
+- Start every reply to a change request with the mode: "Tuning mode", or
+  "Full process: <reason>" (logic, saved data, money, security, a screen,
+  or a decision not yet made), so the user can overrule it before the work
+  starts. When a change turns out mid-task to need more than tuning mode
+  (e.g. engine or UI code), stop and say so before going on.
 
 ## Ask before deciding — when the user describes something new
 The user's plain description is not a full spec. The gaps in it are the
