@@ -305,6 +305,10 @@ user's decisions, not the agent's.
 - Start work in any repo from its main line by name
   (`git fetch origin main && git checkout -B <branch> origin/main`). A
   clone's default branch can be another session's unmerged work.
+- Before proposing an approach (a look, a feature, a fix), list the
+  branches ahead of the main line (`git rev-list --count
+  origin/main..origin/<branch>`) and read the decisions on the recent
+  ones: another session may already be building it.
 - Never suggest starting a new session (or say "a new session can pick
   this up") until everything on this session's branch is merged into the
   main line. Before that, say which branch holds the work and offer to open
